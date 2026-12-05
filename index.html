@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SalonPro | Beleza ao seu alcance</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f7f7f7;
+  color: #171717;
+}
+
+header {
+  background: #111;
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #d5a83d;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+.hero {
+  background: #171717;
+  color: white;
+  padding: 65px 7%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #d5a83d;
+}
+
+.hero p {
+  color: #ccc;
+  margin-bottom: 25px;
+}
+
+.search {
+  max-width: 550px;
+  margin: auto;
+  display: flex;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.search input {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  outline: none;
+}
+
+.search button {
+  background: #d5a83d;
+  border: none;
+  padding: 15px 22px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+section {
+  padding: 40px 7%;
+}
+
+.section-title {
+  margin-bottom: 25px;
+}
+
+.section-title h2 {
+  font-size: 25px;
+}
+
+.section-title p {
+  color: #777;
+  margin-top: 7px;
+}
+
+.salon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.salon {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #00000010;
+}
+
+.salon img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+}
+
+.salon-info {
+  padding: 17px;
+}
+
+.salon-info h3 {
+  margin-bottom: 8px;
+}
+
+.salon-info p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.rating {
+  color: #bd8c1e;
+  margin-bottom: 13px;
+}
+
+.salon button {
+  background: #171717;
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.salon button:hover {
+  background: #d5a83d;
+  color: black;
+}
+
+.services {
+  background: white;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.service {
+  padding: 23px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.service h3 {
+  margin-bottom: 10px;
+}
+
+.service p {
+  color: #bd8c1e;
+  font-weight: bold;
+}
+
+footer {
+  background: #111;
+  color: #aaa;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000a;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.modal-content h2 {
+  margin-bottom: 15px;
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.modal-content button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #d5a83d;
+  cursor: pointer;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+@media(max-width: 600px) {
+  nav a {
+    margin-left: 8px;
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Salon<span>Pro</span></div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#saloes">Salões</a>
+    <a href="#servicos">Serviços</a>
+  </nav>
+</header>
+
+<div class="hero" id="inicio">
+  <h1>Beleza ao seu <span>alcance</span></h1>
+  <p>Encontre os melhores salões e marque o seu próximo serviço.</p>
+
+  <div class="search">
+    <input id="searchInput" type="text"
+      placeholder="Pesquisar salão ou localização...">
+    <button onclick="searchSalons()">Pesquisar</button>
+  </div>
+</div>
+
+<section id="saloes">
+  <div class="section-title">
+    <h2>Salões em destaque</h2>
+    <p>Descubra estabelecimentos perto de si.</p>
+  </div>
+
+  <div class="salon-list" id="salonList">
+
+    <div class="salon" data-search="elegance beauty luanda">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700"
+        alt="Interior de salão de beleza">
+      <div class="salon-info">
+        <h3>Elegance Beauty</h3>
+        <p>Luanda · Salão de beleza</p>
+        <div class="rating">★★★★★ 4.8</div>
+        <button onclick="openBooking('Elegance Beauty')">
+          Ver salão e marcar
+        </button>
+      </div>
+    </div>
+
+    <div class="salon" data-search="barber style barbearia benguela">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700"
+        alt="Barbearia moderna">
+      <div class="salon-info">
+        <h3>Barber Style</h3>
+        <p>Benguela · Barbearia</p>
+        <div class="rating">★★★★★ 4.7</div>
+        <button onclick="openBooking('Barber Style')">
+          Ver salão e marcar
+        </button>
+      </div>
+    </div>
+
+    <div class="salon" data-search="glamour studio estetica luanda">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700"
+        alt="Estúdio de beleza">
+      <div class="salon-info">
+        <h3>Glamour Studio</h3>
+        <p>Luanda · Estética e beleza</p>
+        <div class="rating">★★★★★ 4.9</div>
+        <button onclick="openBooking('Glamour Studio')">
+          Ver salão e marcar
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="section-title">
+    <h2>Serviços populares</h2>
+    <p>Alguns dos serviços disponíveis na plataforma.</p>
+  </div>
+
+  <div class="service-list">
+    <div class="service">
+      <h3>Corte de cabelo</h3>
+      <p>A partir de 2.000 Kz</p>
+    </div>
+    <div class="service">
+      <h3>Barbearia</h3>
+      <p>A partir de 1.500 Kz</p>
+    </div>
+    <div class="service">
+      <h3>Manicure</h3>
+      <p>A partir de 3.000 Kz</p>
+    </div>
+    <div class="service">
+      <h3>Tratamento capilar</h3>
+      <p>A partir de 5.000 Kz</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 SalonPro · Beleza ao seu alcance.
+</footer>
+
+<div class="modal" id="bookingModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeBooking()">✕</span>
+    <h2>Solicitar marcação</h2>
+    <p id="selectedSalon"></p>
+
+    <input type="text" id="clientName"
+      placeholder="Seu nome">
+
+    <select id="selectedService">
+      <option value="">Escolher serviço</option>
+      <option>Corte de cabelo</option>
+      <option>Barbearia</option>
+      <option>Manicure</option>
+      <option>Tratamento capilar</option>
+    </select>
+
+    <input type="date" id="bookingDate">
+    <input type="time" id="bookingTime">
+
+    <button onclick="confirmBooking()">Continuar</button>
+  </div>
+</div>
+
+<script>
+function searchSalons() {
+  const query = document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  document.querySelectorAll(".salon").forEach(salon => {
+    salon.style.display =
+      salon.dataset.search.includes(query) ? "block" : "none";
+  });
+}
+
+function openBooking(name) {
+  document.getElementById("selectedSalon").textContent =
+    "Estabelecimento: " + name;
+
+  document.getElementById("bookingModal").style.display = "flex";
+}
+
+function closeBooking() {
+  document.getElementById("bookingModal").style.display = "none";
+}
+
+function confirmBooking() {
+  const name = document.getElementById("clientName").value;
+  const service = document.getElementById("selectedService").value;
+
+  if (!name || !service) {
+    alert("Preencha o nome e escolha um serviço.");
+    return;
+  }
+
+  alert("Demonstração: pedido de marcação preparado. Ainda não foi enviado ao salão.");
+  closeBooking();
+}
+</script>
+
+</body>
+</html>
